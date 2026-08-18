@@ -1,0 +1,23 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: incident-stream-service
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      base-url: ${OPENAI_BASE_URL}
+      chat:
+        options:
+          model: ${OPENAI_MODEL}
+          temperature: 0.5
+          max-tokens: 1000
+
+logging:
+  level:
+    com.logistics.incident: DEBUG
+    org.springframework.ai: INFO
+    reactor.netty: INFO
